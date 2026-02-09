@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Be My Valentine 💘</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Poppins", sans-serif;
+      overflow: hidden;
+      background: url("mypic.jpeg") center/cover no-repeat fixed;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0.2));
+      z-index: -1;
+    }
+
+    .card {
+      width: min(92%, 420px);
+      padding: 34px 24px 40px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(18px);
+      border-radius: 26px;
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+      position: relative;
+      z-index: 2;
+    }
+
+    .emoji { font-size: 64px; margin-bottom: 12px; animation: heartbeat 1.8s infinite; }
+
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(20px, 4.5vw, 28px);
+      color: #4a1c2f;
+      margin-bottom: 26px;
+      line-height: 1.4;
+    }
+
+    .buttons { position: relative; height: 90px; }
+
+    button {
+      position: absolute;
+      padding: 12px 28px;
+      border-radius: 40px;
+      border: none;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.25s ease;
+      white-space: nowrap;
+    }
+
+    #yes {
+      left: 12%;
+      background: linear-gradient(135deg, #ff4d6d, #ff758f);
+      color: #fff;
+      box-shadow: 0 16px 35px rgba(255,77,109,0.6);
+    }
+
+    #no {
+      left: 58%;
+      background: #fff;
+      color: #666;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    /* Popup slideshow */
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 10;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .popup img {
+      width: min(90vw, 420px);
+      height: auto;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      animation: fade 1s ease;
+    }
+
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+    .letter {
+      color: #fff;
+      font-size: 18px;
+      max-width: 500px;
+      line-height: 1.6;
+      font-family: "Playfair Display", serif;
+      animation: fade 2s ease;
+    }
+
+    @media (max-width: 420px) {
+      .buttons { height: 100px; }
+      #yes { left: 8%; }
+      #no { left: 52%; }
+    }
+  </style>
+</head>
+
+<body>
+    <audio id="bgMusic" src="song.mpeg" loop></audio>
+
+  <div class="card">
+    <div class="emoji">❤️</div>
+    <h2>nana <br>Will you be my Valentine? please🥹🥹 💕</h2>
+
+    <div class="buttons">
+      <button id="yes">Yes 💖</button>
+      <button id="no">No 🙈</button>
+    </div>
+  </div>
+
+  <!-- Romantic popup -->
+  <div class="popup" id="popup">
+    <img id="slide" src="mypic.jpeg" alt="memory" />
+    <div class="letter">
+      baby thank you so much for accepting my request nana, i know u will ani kani...,
+      <br>
+      now a days we r fighting alot because of something which i made u hurt with my words and my behaviour nana 🥹🥹 
+      <br>
+      i am sorry for all that nana adi antha ado tension lo ala ma but after sometime i only realised my mistake ma sorry nana 🥹🥹🥹❤️🫂🫂🫂
+      <br>
+      and i love sooo much nana🫂🫂❤️❤️❤️💗💗 will stay forever with me ma please🥹🥹💗💗
+    </div>
+  </div>
+
+  <audio id="yesSound" src="https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3"></audio>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const card = document.querySelector(".card");
+    const popup = document.getElementById("popup");
+    const yesSound = document.getElementById("yesSound");
+
+    // keep NO button inside card
+    noBtn.addEventListener("mouseenter", () => {
+      const rect = card.getBoundingClientRect();
+      const maxX = rect.width - noBtn.offsetWidth - 20;
+      const maxY = rect.height - noBtn.offsetHeight - 20;
+
+      noBtn.style.left = Math.random() * maxX + "px";
+      noBtn.style.top = Math.random() * maxY + "px";
+    });
+
+    // YES click
+    const media = [
+  { type: "image", src: "mypic.jpeg" },
+  { type: "image", src: "pic2.jpeg" },
+  { type: "image", src: "pic3.jpeg" },
+  { type: "image", src: "pic4.jpeg" },
+  { type: "video", src: "ved1.mp4" },
+  { type: "image", src: "pic5.jpeg" },
+  { type: "image", src: "pic6.jpeg" },
+  { type: "image", src: "pic7.jpeg" },
+  { type: "image", src: "pic8.jpeg" }   // ← your small video
+];
+
+let index = 0;
+
+
+function showMedia() {
+  const oldImg = document.getElementById("slide");
+  const oldVideo = document.getElementById("slideVideo");
+
+  if (oldImg) oldImg.remove();
+  if (oldVideo) oldVideo.remove();
+
+  const item = media[index];
+
+  if (item.type === "image") {
+    const img = document.createElement("img");
+    img.id = "slide";
+    img.src = item.src;
+    popup.insertBefore(img, popup.firstChild);
+  } else {
+    const video = document.createElement("video");
+    video.id = "slideVideo";
+    video.src = item.src;
+    video.autoplay = true;
+    video.muted = true;       // required for mobile autoplay
+    video.playsInline = true;
+
+    video.style.width = "min(90vw, 420px)";
+    video.style.borderRadius = "20px";
+    video.style.marginBottom = "20px";
+    video.style.boxShadow = "0 10px 40px rgba(0,0,0,0.6)";
+
+    popup.insertBefore(video, popup.firstChild);
+  }
+}
+
+function nextMedia() {
+  index = (index + 1) % media.length;
+  showMedia();
+}
+yesBtn.addEventListener("click", () => {
+  yesSound.play();
+
+  confetti({ particleCount: 300, spread: 120, origin: { y: 0.6 } });
+
+  setTimeout(() => {
+    popup.style.display = "flex";
+
+    // ▶️ start romantic background music
+    document.getElementById("bgMusic").play();
+
+    // ▶️ start slideshow
+    showMedia();
+    setInterval(nextMedia, 1500);
+  }, 800);
+});
+
+
+
+
+
+
+  </script>
+
+</body>
+</html>
